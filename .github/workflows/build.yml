@@ -29,5 +29,5 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           files: |
-            ${{ env.PROJECT_DIR }}/build/libs/fps-meter-*.jar
+            ${{ env.PROJECT_DIR }}/build/libs/minefps-meter-*.jar
             !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
