@@ -19,13 +19,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.2.0
+          gradle-version: 9.8.0
       - run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          files: ${{ env.PROJECT_DIR }}/build/libs/fps-meter-1.0.0.jar
+          files: |
+            ${{ env.PROJECT_DIR }}/build/libs/fps-meter-*.jar
+            !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
